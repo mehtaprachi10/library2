@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Leaderboard - DeskGuard</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#0f172a;
+color:white;
+padding:30px;
+}
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:30px;
+}
+
+.logo{
+font-size:28px;
+font-weight:700;
+color:#38bdf8;
+}
+
+.card{
+background:#1e293b;
+border-radius:20px;
+padding:25px;
+}
+
+.title{
+margin-bottom:25px;
+}
+
+.top3{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+margin-bottom:30px;
+}
+
+.winner{
+background:#334155;
+padding:20px;
+border-radius:15px;
+text-align:center;
+}
+
+.rank{
+font-size:40px;
+}
+
+.name{
+font-size:22px;
+font-weight:600;
+margin-top:10px;
+}
+
+.hours{
+color:#38bdf8;
+margin-top:10px;
+font-size:18px;
+}
+
+.table{
+margin-top:20px;
+}
+
+.row{
+display:flex;
+justify-content:space-between;
+padding:15px;
+background:#334155;
+border-radius:12px;
+margin-bottom:10px;
+}
+
+.badge{
+background:#38bdf8;
+color:black;
+padding:5px 10px;
+border-radius:8px;
+font-size:12px;
+font-weight:600;
+}
+
+.btn{
+margin-top:20px;
+padding:12px 20px;
+border:none;
+border-radius:12px;
+background:#38bdf8;
+font-weight:600;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+
+<div class="logo" onclick="window.location.href='index.html'" style="cursor:pointer;">
+DeskGuard
+</div>
+
+<div>
+🏆 Campus Leaderboard
+</div>
+
+</div>
+
+<div class="card">
+
+<h2 class="title">
+Top Learners This Month
+</h2>
+
+<div class="top3">
+
+<div class="winner">
+<div class="rank">🥈</div>
+<div class="name">Prachi</div>
+<div class="hours">118 Hours</div>
+</div>
+
+<div class="winner">
+<div class="rank">🥇</div>
+<div class="name">Rahul</div>
+<div class="hours">124 Hours</div>
+</div>
+
+<div class="winner">
+<div class="rank">🥉</div>
+<div class="name">Ananya</div>
+<div class="hours">112 Hours</div>
+</div>
+
+</div>
+
+<h2>
+Top 10 Rankings
+</h2>
+
+<div class="table">
+
+<div class="row">
+<span>#1 Rahul</span>
+<span>124 hrs</span>
+<span class="badge">Exam Warrior</span>
+</div>
+
+<div class="row">
+<span>#2 Prachi</span>
+<span>118 hrs</span>
+<span class="badge">Focus Master</span>
+</div>
+
+<div class="row">
+<span>#3 Ananya</span>
+<span>112 hrs</span>
+<span class="badge">Consistent Learner</span>
+</div>
+
+<div class="row">
+<span>#4 Kunal</span>
+<span>103 hrs</span>
+<span class="badge">Trusted User</span>
+</div>
+
+<div class="row">
+<span>#5 Riya</span>
+<span>98 hrs</span>
+<span class="badge">Early Bird</span>
+</div>
+
+<div class="row">
+<span>#6 Arjun</span>
+<span>94 hrs</span>
+<span class="badge">Night Owl</span>
+</div>
+
+</div>
+
+<button class="btn" onclick="goPrediction()">
+View AI Forecast
+</button>
+
+</div>
+
+<script>
+
+function goPrediction(){
+
+window.location.href =
+"prediction.html";
+
+}
+
+</script>
+
+</body>
+</html>

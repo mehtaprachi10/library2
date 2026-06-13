@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Occupancy Forecast - DeskGuard</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#0f172a;
+color:white;
+padding:30px;
+}
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:30px;
+}
+
+.logo{
+font-size:28px;
+font-weight:700;
+color:#38bdf8;
+}
+
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:25px;
+}
+
+.card{
+background:#1e293b;
+padding:25px;
+border-radius:20px;
+}
+
+.forecast{
+padding:15px;
+margin-top:12px;
+background:#334155;
+border-radius:12px;
+display:flex;
+justify-content:space-between;
+}
+
+.good{
+color:#22c55e;
+font-weight:bold;
+}
+
+.medium{
+color:#facc15;
+font-weight:bold;
+}
+
+.busy{
+color:#ef4444;
+font-weight:bold;
+}
+
+.chart{
+display:flex;
+align-items:flex-end;
+justify-content:space-around;
+height:250px;
+margin-top:20px;
+}
+
+.bar{
+width:45px;
+background:#38bdf8;
+border-radius:10px 10px 0 0;
+}
+
+.recommend{
+background:#334155;
+padding:20px;
+border-radius:15px;
+margin-top:20px;
+}
+
+.btn{
+padding:12px 20px;
+border:none;
+border-radius:12px;
+background:#38bdf8;
+font-weight:600;
+cursor:pointer;
+margin-top:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+
+<div class="logo" onclick="window.location.href='index.html'" style="cursor:pointer;">DeskGuard AI</div>
+
+<div>
+🧠 Predictive Analytics
+</div>
+
+</div>
+
+<div class="grid">
+
+<div class="card">
+
+<h2>Tomorrow's Crowd Forecast</h2>
+
+<div class="forecast">
+<span>8 AM</span>
+<span class="good">Low</span>
+</div>
+
+<div class="forecast">
+<span>10 AM</span>
+<span class="medium">Moderate</span>
+</div>
+
+<div class="forecast">
+<span>1 PM</span>
+<span class="busy">Very Busy</span>
+</div>
+
+<div class="forecast">
+<span>4 PM</span>
+<span class="busy">Peak Crowd</span>
+</div>
+
+<div class="forecast">
+<span>7 PM</span>
+<span class="medium">Moderate</span>
+</div>
+
+<div class="forecast">
+<span>10 PM</span>
+<span class="good">Low</span>
+</div>
+
+<div class="recommend">
+
+<h3>🎯 Recommendation</h3>
+
+<p>
+Best study slot tomorrow:
+8 AM – 10 AM
+</p>
+
+<p>
+Expected occupancy:
+35%
+</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>Weekly Occupancy Trend</h2>
+
+<div class="chart">
+
+<div>
+<div class="bar" style="height:120px"></div>
+<p>Mon</p>
+</div>
+
+<div>
+<div class="bar" style="height:180px"></div>
+<p>Tue</p>
+</div>
+
+<div>
+<div class="bar" style="height:220px"></div>
+<p>Wed</p>
+</div>
+
+<div>
+<div class="bar" style="height:250px"></div>
+<p>Thu</p>
+</div>
+
+<div>
+<div class="bar" style="height:200px"></div>
+<p>Fri</p>
+</div>
+
+<div>
+<div class="bar" style="height:140px"></div>
+<p>Sat</p>
+</div>
+
+<div>
+<div class="bar" style="height:90px"></div>
+<p>Sun</p>
+</div>
+
+</div>
+
+<div class="recommend">
+
+<h3>📊 Model Insight</h3>
+
+<p>
+Floor 1 reaches full capacity
+between 2 PM and 6 PM.
+</p>
+
+<p>
+Students preferring quiet zones
+should use Floor 3 during peak hours.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<button class="btn" onclick="goDashboard()">
+Open Librarian Dashboard
+</button>
+
+<script>
+
+function goDashboard(){
+
+window.location.href =
+"dashboard.html";
+
+}
+
+</script>
+
+</body>
+</html>

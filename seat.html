@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Active Study Session</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:
+radial-gradient(circle at top, rgba(56,189,248,0.12), transparent 22%),
+linear-gradient(135deg, #020617 0%, #0f172a 45%, #111827 100%);
+color:white;
+padding:30px;
+}
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:30px;
+}
+
+.logo{
+font-size:28px;
+font-weight:700;
+color:#38bdf8;
+}
+
+.grid{
+display:grid;
+grid-template-columns:2fr 1fr;
+gap:25px;
+}
+
+.card{
+background:rgba(15,23,42,0.72);
+border:1px solid rgba(148,163,184,0.18);
+padding:25px;
+border-radius:24px;
+backdrop-filter:blur(14px);
+-webkit-backdrop-filter:blur(14px);
+box-shadow:0 18px 35px rgba(15,23,42,0.35);
+}
+
+.timer{
+font-size:60px;
+font-weight:bold;
+text-align:center;
+margin:30px 0;
+color:#38bdf8;
+}
+
+.seat{
+font-size:32px;
+font-weight:bold;
+margin-top:10px;
+}
+
+.btn{
+width:100%;
+padding:15px;
+border:none;
+border-radius:12px;
+cursor:pointer;
+font-size:16px;
+font-weight:600;
+margin-top:15px;
+}
+
+.primary{
+background:#38bdf8;
+}
+
+.away{
+background:orange;
+}
+
+.leave{
+background:#ef4444;
+color:white;
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:15px;
+margin-top:20px;
+}
+
+.stat{
+background:rgba(51,65,85,0.8);
+border:1px solid rgba(148,163,184,0.18);
+padding:15px;
+border-radius:14px;
+text-align:center;
+backdrop-filter:blur(10px);
+}
+
+.stat h2{
+color:#38bdf8;
+}
+
+.notice{
+background:#334155;
+padding:15px;
+border-radius:15px;
+margin-top:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+
+<div class="logo" onclick="goHome()" style="cursor:pointer;">DeskGuard</div>
+
+<div>
+Trust Score ⭐ 95
+</div>
+
+</div>
+
+<div class="grid">
+
+<div class="card">
+
+<h2>📚 Active Study Session</h2>
+
+<div class="seat" id="seatLabel">
+Seat
+</div>
+
+<div class="timer" id="timer">
+00:00:00
+</div>
+
+<div class="stats">
+
+<div class="stat">
+<h2>14</h2>
+<p>Day Streak</p>
+</div>
+
+<div class="stat">
+<h2>78</h2>
+<p>Hours This Month</p>
+</div>
+
+<div class="stat">
+<h2>4</h2>
+<p>Badges Earned</p>
+</div>
+
+<div class="stat">
+<h2>3</h2>
+<p>Sessions This Week</p>
+</div>
+
+</div>
+
+<div class="notice">
+
+<h3>🧠 Productivity Insight</h3>
+
+<p>
+You are 18% more productive during evening study sessions.
+</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>Session Controls</h2>
+
+<p>
+Seat Status: Occupied
+</p>
+
+<button
+class="btn primary"
+onclick="confirmPresence()">
+I'm Still Here
+</button>
+
+<button
+class="btn away"
+onclick="awayMode()">
+Away Mode (20 mins)
+</button>
+
+<button
+class="btn leave"
+onclick="leaveSeat()">
+Leave Early
+</button>
+
+<div class="notice">
+
+<h3>Anti-Hoarding Rule</h3>
+
+<p>
+If Away Mode exceeds 20 minutes,
+the seat is automatically released.
+</p>
+
+</div>
+
+<div class="notice">
+
+<h3>Presence Verification</h3>
+
+<p>
+Every 2 hours the system asks
+for confirmation to prevent seat hoarding.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+// Generic app modal for messages
+document.body.insertAdjacentHTML('beforeend', `
+	<div class="modal-backdrop" id="appModalSeat" style="display:none; align-items:center; justify-content:center;">
+		<div class="modal-card">
+			<h3 id="appModalSeatTitle">Message</h3>
+			<p id="appModalSeatMessage" style="color:#bfdbfe; font-size:14px; margin-top:8px;">...</p>
+			<div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+				<button class="btn secondary" onclick="closeAppModalSeat()">OK</button>
+			</div>
+		</div>
+	</div>
+`);
+
+function showAppModalSeat(title, message){
+	const m = document.getElementById('appModalSeat'); if(!m) return;
+	document.getElementById('appModalSeatTitle').innerText = title || 'Message';
+	document.getElementById('appModalSeatMessage').innerText = message || '';
+	m.style.display = 'flex';
+}
+
+function closeAppModalSeat(){ const m = document.getElementById('appModalSeat'); if(!m) return; m.style.display = 'none'; }
+
+function goHome(){ window.location.href = 'index.html'; }
+
+
+const STORAGE_KEY = 'deskguard_floorData';
+const CURRENT_SEAT_KEY = 'deskguard_currentSeat';
+const SEAT_START_KEY = 'deskguard_seatStart';
+
+function loadFloorData(){
+	try{ return JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null'); }catch(e){return null;} 
+}
+
+function saveFloorData(data){
+	try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }catch(e){console.error(e);} 
+}
+
+function updateSeatStatus(seatId, status){
+	const data = loadFloorData();
+	if(!data) return false;
+	for(const f in data){
+		data[f] = data[f].map(s => s.id === seatId ? { ...s, status } : s);
+	}
+	saveFloorData(data);
+	return true;
+}
+
+// Initialize seat label and timer from storage
+const current = localStorage.getItem(CURRENT_SEAT_KEY);
+const seatLabel = document.getElementById('seatLabel');
+if(!current){
+	// No active seat - redirect back to library for selection
+	showAppModalSeat('Session', 'No active seat. Redirecting to library.');
+	setTimeout(()=> window.location.href = 'library.html', 900);
+} else{
+	seatLabel.innerText = 'Seat ' + current;
+}
+
+let startMs = parseInt(localStorage.getItem(SEAT_START_KEY) || Date.now());
+let seconds = Math.max(0, Math.floor((Date.now() - startMs)/1000));
+
+setInterval(()=>{
+	seconds++;
+	let h = Math.floor(seconds/3600);
+	let m = Math.floor((seconds%3600)/60);
+	let s = seconds%60;
+	document.getElementById('timer').innerText = String(h).padStart(2,'0') + ':' + String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+},1000);
+
+function confirmPresence(){
+	// Mark seat as occupied
+	const seatId = localStorage.getItem(CURRENT_SEAT_KEY);
+	if(!seatId){ showAppModalSeat('Session','No active seat'); return; }
+	updateSeatStatus(seatId, 'occupied');
+	showAppModalSeat('Session','Presence Confirmed ✅');
+}
+
+function awayMode(){
+	const seatId = localStorage.getItem(CURRENT_SEAT_KEY);
+	if(!seatId){ showAppModalSeat('Session','No active seat'); return; }
+	updateSeatStatus(seatId, 'away');
+	showAppModalSeat('Session','Away Mode Activated\n\n20-minute countdown started.');
+}
+
+function leaveSeat(){
+	const seatId = localStorage.getItem(CURRENT_SEAT_KEY);
+	if(!seatId){ window.location.href = 'library.html'; return; }
+	// Free the seat
+	updateSeatStatus(seatId, 'free');
+	localStorage.removeItem(CURRENT_SEAT_KEY);
+	localStorage.removeItem(SEAT_START_KEY);
+	showAppModalSeat('Session','Seat Released Successfully');
+	setTimeout(()=> window.location.href = 'library.html', 700);
+}
+
+</script>
+
+</body>
+</html>

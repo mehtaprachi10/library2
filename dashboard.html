@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>DeskGuard Admin Dashboard</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:
+radial-gradient(circle at top, rgba(56,189,248,0.12), transparent 22%),
+linear-gradient(135deg, #020617 0%, #0f172a 45%, #111827 100%);
+color:white;
+}
+
+.sidebar{
+position:fixed;
+left:0;
+top:0;
+width:250px;
+height:100vh;
+background:rgba(15,23,42,0.82);
+border-right:1px solid rgba(148,163,184,0.16);
+padding:25px;
+backdrop-filter:blur(14px);
+-webkit-backdrop-filter:blur(14px);
+}
+
+.logo{
+font-size:28px;
+font-weight:700;
+color:#38bdf8;
+margin-bottom:40px;
+}
+
+.menu div{
+padding:15px;
+margin-bottom:10px;
+background:#334155;
+border-radius:12px;
+cursor:pointer;
+}
+
+.main{
+margin-left:270px;
+padding:30px;
+}
+
+.top{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+
+.card{
+background:rgba(15,23,42,0.72);
+border:1px solid rgba(148,163,184,0.18);
+padding:25px;
+border-radius:24px;
+backdrop-filter:blur(14px);
+-webkit-backdrop-filter:blur(14px);
+box-shadow:0 18px 35px rgba(15,23,42,0.35);
+}
+
+.card h1{
+color:#38bdf8;
+margin-top:10px;
+}
+
+.section{
+margin-top:30px;
+}
+
+.table{
+margin-top:20px;
+}
+
+.row{
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(30,41,59,0.72);
+border:1px solid rgba(148,163,184,0.16);
+padding:18px;
+border-radius:14px;
+margin-bottom:12px;
+backdrop-filter:blur(12px);
+}
+
+.btn{
+padding:10px 15px;
+border:none;
+border-radius:10px;
+background:#ef4444;
+color:white;
+cursor:pointer;
+}
+
+.chart{
+display:flex;
+justify-content:space-around;
+align-items:flex-end;
+height:250px;
+margin-top:25px;
+}
+
+.bar{
+width:50px;
+background:#38bdf8;
+border-radius:10px 10px 0 0;
+}
+
+.status{
+padding:6px 12px;
+border-radius:8px;
+font-size:13px;
+}
+
+.red{
+background:#7f1d1d;
+}
+
+.yellow{
+background:#854d0e;
+}
+
+.green{
+background:#166534;
+}
+
+.footer-btn{
+margin-top:30px;
+padding:15px 20px;
+border:none;
+border-radius:12px;
+background:#38bdf8;
+font-weight:600;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<div class="logo" onclick="window.location.href='index.html'" style="cursor:pointer;">
+DeskGuard
+</div>
+
+<!-- app modal -->
+<div class="modal-backdrop" id="appModalDashboard" style="display:none; align-items:center; justify-content:center;">
+	<div class="modal-card">
+		<h3 id="appModalDashboardTitle">Message</h3>
+		<p id="appModalDashboardMessage" style="color:#bfdbfe; font-size:14px; margin-top:8px;">...</p>
+		<div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+			<button class="btn secondary" onclick="closeAppModalDashboard()">OK</button>
+		</div>
+	</div>
+</div>
+
+<script>
+function showAppModalDashboard(title,msg){
+	const m = document.getElementById('appModalDashboard'); if(!m) return;
+	document.getElementById('appModalDashboardTitle').innerText = title||'Message';
+	document.getElementById('appModalDashboardMessage').innerText = msg||'';
+	m.style.display = 'flex';
+}
+function closeAppModalDashboard(){ const m = document.getElementById('appModalDashboard'); if(!m) return; m.style.display='none'; }
+</script>
+
+<div class="menu">
+
+<div>📊 Dashboard</div>
+<div>📚 Seat Management</div>
+<div>⚠ Abandoned Desks</div>
+<div>🧠 AI Insights</div>
+<div>👥 Students</div>
+<div>⚙ Settings</div>
+
+</div>
+
+</div>
+
+<div class="main">
+
+<div class="top">
+
+<div class="card">
+<p>Total Seats</p>
+<h1>500</h1>
+</div>
+
+<div class="card">
+<p>Occupied</p>
+<h1>352</h1>
+</div>
+
+<div class="card">
+<p>Away Mode</p>
+<h1>41</h1>
+</div>
+
+<div class="card">
+<p>Free Seats</p>
+<h1>107</h1>
+</div>
+
+</div>
+
+<div class="section">
+
+<h2>⚠ Abandoned Desk Alerts</h2>
+
+<div class="table">
+
+<div class="row">
+
+<span>Desk A12</span>
+
+<span class="status red">
+Abandoned
+</span>
+
+<button class="btn">
+Release Seat
+</button>
+
+</div>
+
+<div class="row">
+
+<span>Desk B08</span>
+
+<span class="status yellow">
+Away > 20 min
+</span>
+
+<button class="btn">
+Release Seat
+</button>
+
+</div>
+
+<div class="row">
+
+<span>Desk C21</span>
+
+<span class="status red">
+No Response
+</span>
+
+<button class="btn">
+Release Seat
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="section">
+
+<h2>📈 Occupancy Trend</h2>
+
+<div class="card">
+
+<div class="chart">
+
+<div>
+<div class="bar" style="height:120px"></div>
+<p>Mon</p>
+</div>
+
+<div>
+<div class="bar" style="height:170px"></div>
+<p>Tue</p>
+</div>
+
+<div>
+<div class="bar" style="height:210px"></div>
+<p>Wed</p>
+</div>
+
+<div>
+<div class="bar" style="height:250px"></div>
+<p>Thu</p>
+</div>
+
+<div>
+<div class="bar" style="height:230px"></div>
+<p>Fri</p>
+</div>
+
+<div>
+<div class="bar" style="height:150px"></div>
+<p>Sat</p>
+</div>
+
+<div>
+<div class="bar" style="height:90px"></div>
+<p>Sun</p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="section">
+
+<div class="card">
+
+<h2>🧠 AI Insights</h2>
+
+<br>
+
+<p>
+• Peak congestion occurs between 2 PM and 6 PM.
+</p>
+
+<br>
+
+<p>
+• Floor 1 is 27% more crowded than Floor 3.
+</p>
+
+<br>
+
+<p>
+• Desk hoarding reduced by 63% after QR verification.
+</p>
+
+<br>
+
+<p>
+• Estimated 47 seats reclaimed this week.
+</p>
+
+</div>
+
+</div>
+
+<button class="footer-btn" onclick="finishDemo()">
+Finish Demo
+</button>
+
+<script>
+function finishDemo(){
+	try{
+		const CURRENT_SEAT_KEY = 'deskguard_currentSeat';
+		const STORAGE_KEY = 'deskguard_floorData';
+		const seat = localStorage.getItem(CURRENT_SEAT_KEY);
+		if(seat){
+			const raw = localStorage.getItem(STORAGE_KEY);
+			if(raw){
+				const data = JSON.parse(raw);
+				for(const f in data){
+					data[f] = data[f].map(s => s.id === seat ? { ...s, status: 'free' } : s);
+				}
+				localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+			}
+			localStorage.removeItem(CURRENT_SEAT_KEY);
+			localStorage.removeItem('deskguard_seatStart');
+		}
+	}catch(e){
+		console.error('Error clearing demo state', e);
+	}
+
+	showAppModalDashboard('Demo','DeskGuard Demo Completed Successfully!');
+	setTimeout(()=> window.location.href = 'index.html', 900);
+}
+
+</script>
+
+</body>
+</html>

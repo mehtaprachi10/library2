@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Profile - DeskGuard</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#0f172a;
+color:white;
+padding:30px;
+}
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:30px;
+}
+
+.logo{
+font-size:28px;
+font-weight:700;
+color:#38bdf8;
+}
+
+.container{
+display:grid;
+grid-template-columns:1fr 2fr;
+gap:25px;
+}
+
+.card{
+background:#1e293b;
+padding:25px;
+border-radius:20px;
+}
+
+.profile-pic{
+width:120px;
+height:120px;
+border-radius:50%;
+background:#38bdf8;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:40px;
+font-weight:bold;
+margin:auto;
+}
+
+.name{
+text-align:center;
+margin-top:15px;
+font-size:24px;
+font-weight:600;
+}
+
+.score{
+text-align:center;
+margin-top:10px;
+font-size:18px;
+color:#38bdf8;
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:15px;
+margin-top:20px;
+}
+
+.stat{
+background:#334155;
+padding:20px;
+border-radius:15px;
+text-align:center;
+}
+
+.stat h2{
+color:#38bdf8;
+}
+
+.badges{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:15px;
+margin-top:20px;
+}
+
+.badge{
+background:#334155;
+padding:15px;
+border-radius:15px;
+text-align:center;
+}
+
+.chart{
+height:250px;
+display:flex;
+align-items:flex-end;
+justify-content:space-around;
+margin-top:30px;
+}
+
+.bar{
+width:40px;
+background:#38bdf8;
+border-radius:8px 8px 0 0;
+}
+
+.btn{
+width:100%;
+padding:14px;
+border:none;
+border-radius:12px;
+background:#38bdf8;
+font-weight:600;
+cursor:pointer;
+margin-top:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+
+<div class="logo" onclick="window.location.href='index.html'" style="cursor:pointer;">
+DeskGuard
+</div>
+
+<div>
+📚 Student Profile
+</div>
+
+</div>
+
+<div class="container">
+
+<div class="card">
+
+<div class="profile-pic">
+P
+</div>
+
+<div class="name">
+Prachi
+</div>
+
+<div class="score">
+⭐ Trust Score: 95/100
+</div>
+
+<button class="btn" onclick="goLibrary()">
+Back To Library
+</button>
+
+</div>
+
+<div class="card">
+
+<h2>Study Analytics</h2>
+
+<div class="stats">
+
+<div class="stat">
+<h2>78</h2>
+<p>Hours This Month</p>
+</div>
+
+<div class="stat">
+<h2>14</h2>
+<p>Day Streak</p>
+</div>
+
+<div class="stat">
+<h2>32</h2>
+<p>Total Sessions</p>
+</div>
+
+<div class="stat">
+<h2>91%</h2>
+<p>Attendance Rate</p>
+</div>
+
+</div>
+
+<h2 style="margin-top:25px;">
+🏆 Achievements
+</h2>
+
+<div class="badges">
+
+<div class="badge">
+🔥 Consistent Learner
+</div>
+
+<div class="badge">
+📚 Focus Master
+</div>
+
+<div class="badge">
+🎯 Exam Warrior
+</div>
+
+<div class="badge">
+⭐ Trusted User
+</div>
+
+</div>
+
+<h2 style="margin-top:25px;">
+Weekly Study Hours
+</h2>
+
+<div class="chart">
+
+<div>
+<div class="bar" style="height:80px;"></div>
+<p>Mon</p>
+</div>
+
+<div>
+<div class="bar" style="height:120px;"></div>
+<p>Tue</p>
+</div>
+
+<div>
+<div class="bar" style="height:150px;"></div>
+<p>Wed</p>
+</div>
+
+<div>
+<div class="bar" style="height:190px;"></div>
+<p>Thu</p>
+</div>
+
+<div>
+<div class="bar" style="height:130px;"></div>
+<p>Fri</p>
+</div>
+
+<div>
+<div class="bar" style="height:90px;"></div>
+<p>Sat</p>
+</div>
+
+<div>
+<div class="bar" style="height:60px;"></div>
+<p>Sun</p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function goLibrary(){
+
+window.location.href =
+"library.html";
+
+}
+
+</script>
+
+</body>
+</html>

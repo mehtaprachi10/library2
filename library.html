@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>DeskGuard Library</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:
+radial-gradient(circle at top, rgba(56,189,248,0.12), transparent 25%),
+linear-gradient(135deg, #020617 0%, #0f172a 45%, #111827 100%);
+color:white;
+min-height:100vh;
+}
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 40px;
+background:rgba(15,23,42,0.75);
+border-bottom:1px solid rgba(148,163,184,0.16);
+backdrop-filter:blur(16px);
+-webkit-backdrop-filter:blur(16px);
+}
+
+.logo{
+font-size:28px;
+font-weight:700;
+color:#38bdf8;
+}
+
+.profile{
+background:rgba(51,65,85,0.9);
+border:1px solid rgba(148,163,184,0.18);
+padding:10px 20px;
+border-radius:12px;
+backdrop-filter:blur(12px);
+}
+
+.container{
+padding:30px;
+}
+
+.top-cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+margin-bottom:30px;
+}
+
+.card{
+background:rgba(15,23,42,0.72);
+border:1px solid rgba(148,163,184,0.18);
+padding:20px;
+border-radius:24px;
+box-shadow:0 18px 35px rgba(15,23,42,0.35);
+backdrop-filter:blur(16px);
+-webkit-backdrop-filter:blur(16px);
+animation:fadeUp 0.5s ease;
+}
+
+.card h3{
+margin-bottom:10px;
+}
+
+.card p{
+font-size:24px;
+font-weight:bold;
+color:#38bdf8;
+}
+
+.section-title{
+margin-bottom:20px;
+}
+
+.library-layout{
+display:grid;
+grid-template-columns:2fr 1fr;
+gap:25px;
+}
+
+.map{
+background:rgba(15,23,42,0.72);
+border:1px solid rgba(148,163,184,0.18);
+padding:25px;
+border-radius:24px;
+box-shadow:0 18px 35px rgba(15,23,42,0.35);
+backdrop-filter:blur(16px);
+-webkit-backdrop-filter:blur(16px);
+}
+
+.side-panel{
+background:rgba(15,23,42,0.72);
+border:1px solid rgba(148,163,184,0.18);
+padding:25px;
+border-radius:24px;
+box-shadow:0 18px 35px rgba(15,23,42,0.35);
+backdrop-filter:blur(16px);
+-webkit-backdrop-filter:blur(16px);
+}
+
+.floor{
+display:flex;
+gap:10px;
+margin-bottom:20px;
+}
+
+.floor button{
+padding:10px 20px;
+border:1px solid rgba(148,163,184,0.18);
+border-radius:12px;
+cursor:pointer;
+background:rgba(51,65,85,0.85);
+color:white;
+transition:transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.floor button:hover{
+transform:translateY(-2px);
+background:#475569;
+box-shadow:0 8px 16px rgba(56,189,248,0.2);
+}
+
+.active-floor{
+background:#38bdf8;
+color:#082f49;
+box-shadow:0 8px 18px rgba(56,189,248,0.35);
+animation:pulse 1.6s infinite;
+}
+
+.seats{
+display:grid;
+grid-template-columns:repeat(5,1fr);
+gap:15px;
+margin-top:20px;
+}
+
+.seat{
+height:70px;
+display:flex;
+justify-content:center;
+align-items:center;
+border-radius:12px;
+font-weight:bold;
+cursor:pointer;
+transition:transform 0.2s ease, box-shadow 0.2s ease;
+animation:popIn 0.35s ease;
+}
+
+.seat:hover{
+transform:translateY(-2px) scale(1.02);
+box-shadow:0 10px 18px rgba(15,23,42,0.25);
+}
+
+.seat.free{box-shadow:0 10px 22px rgba(34,197,94,0.18);}
+.seat.occupied{box-shadow:0 10px 22px rgba(248,113,113,0.18);}
+.seat.away{box-shadow:0 10px 22px rgba(251,191,36,0.18);}
+
+.free{
+background:green;
+}
+
+.occupied{
+background:red;
+}
+
+.away{
+background:orange;
+}
+
+.legend{
+display:flex;
+gap:15px;
+margin-top:20px;
+}
+
+.recommendation{
+background:rgba(51,65,85,0.75);
+border:1px solid rgba(148,163,184,0.18);
+padding:15px;
+border-radius:18px;
+margin-top:20px;
+backdrop-filter:blur(12px);
+}
+
+.btn{
+width:100%;
+padding:12px;
+border:none;
+border-radius:10px;
+margin-top:15px;
+cursor:pointer;
+font-weight:600;
+}
+
+.primary{
+background:#38bdf8;
+}
+
+.secondary{
+background:#475569;
+color:white;
+}
+
+.ai-box{
+margin-top:25px;
+background:rgba(51,65,85,0.8);
+border:1px solid rgba(148,163,184,0.18);
+padding:15px;
+border-radius:18px;
+backdrop-filter:blur(12px);
+}
+
+.floor-plan{
+display:grid;
+grid-template-columns:1.1fr 1fr 1fr;
+grid-template-areas:
+  "bookshelves reading reading"
+  "bookshelves hall window"
+  "discussion discussion window";
+gap:12px;
+min-height:260px;
+padding:14px;
+background:linear-gradient(145deg, rgba(30,41,59,0.88), rgba(15,23,42,0.92));
+border:1px solid rgba(148,163,184,0.16);
+border-radius:18px;
+}
+
+.zone{
+background:rgba(51,65,85,0.88);
+border:1px solid rgba(148,163,184,0.16);
+border-radius:16px;
+padding:10px;
+font-size:13px;
+color:#e2e8f0;
+}
+
+.zone-bookshelves{grid-area:bookshelves;}
+.zone-reading{grid-area:reading;}
+.zone-window{grid-area:window;}
+.zone-discussion{grid-area:discussion;}
+
+.seat-grid{
+display:grid;
+grid-template-columns:repeat(5,1fr);
+gap:10px;
+margin-top:12px;
+}
+
+.seat-chip{
+/* make chips square by tying height to width */
+display:flex;align-items:center;justify-content:center;border-radius:6px;font-weight:700;font-size:14px;
+aspect-ratio:1 / 1;
+transition:transform 0.2s ease, box-shadow 0.2s ease;
+cursor:pointer;
+}
+
+.seat-chip:hover{transform:translateY(-2px) scale(1.03);}
+
+.selected-seat{outline:3px solid rgba(56,189,248,0.28); box-shadow:0 12px 26px rgba(56,189,248,0.18); transform:translateY(-3px) scale(1.04);} 
+
+.seat-chip.free{background:linear-gradient(135deg,#22c55e,#15803d);animation:pulse 1.5s infinite;}
+.seat-chip.occupied{background:linear-gradient(135deg,#f87171,#dc2626);}
+.seat-chip.away{background:linear-gradient(135deg,#fbbf24,#d97706);}
+
+.modal-backdrop{position:fixed; inset:0; background:rgba(2,6,23,0.78); display:none; align-items:center; justify-content:center; padding:20px; z-index:200;}
+.modal-backdrop.show{display:flex;}
+.modal-card{width:min(420px,100%); background:rgba(15,23,42,0.95); border:1px solid rgba(148,163,184,0.18); border-radius:24px; padding:18px; box-shadow:0 25px 45px rgba(15,23,42,0.45); backdrop-filter:blur(18px);}
+.camera-shell{background:linear-gradient(135deg,#0f172a,#111827); border:1px solid rgba(148,163,184,0.18); border-radius:18px; padding:12px; margin-top:10px;}
+.camera-frame{height:160px; border-radius:14px; background:linear-gradient(135deg,#1e293b,#334155); position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; color:#bfdbfe;}
+.camera-frame::before, .camera-frame::after{content:""; position:absolute; border:2px solid rgba(56,189,248,0.4); border-radius:12px;}
+.camera-frame::before{inset:10px;}
+.camera-frame::after{inset:22px; border-color:rgba(34,197,94,0.35);}
+.scan-line{position:absolute; left:8px; right:8px; top:45%; height:2px; background:linear-gradient(90deg,transparent, #38bdf8, transparent); animation:scan 1.6s linear infinite;}
+.qr-pill{display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border-radius:999px; background:rgba(56,189,248,0.12); color:#bae6fd; font-size:12px;}
+
+@keyframes fadeUp{
+from{opacity:0; transform:translateY(8px);} 
+to{opacity:1; transform:translateY(0);} 
+}
+
+@keyframes popIn{
+from{opacity:0; transform:scale(0.95);} 
+to{opacity:1; transform:scale(1);} 
+}
+
+@keyframes pulse{
+0%, 100%{transform:scale(1);} 
+50%{transform:scale(1.03);} 
+}
+
+@keyframes scan{
+0%{transform:translateY(-56px); opacity:0.25;} 
+50%{opacity:1;} 
+100%{transform:translateY(56px); opacity:0.25;} 
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+
+<div class="logo" onclick="goHome()" style="cursor:pointer;">
+DeskGuard
+</div>
+
+<div class="profile">
+Prachi ⭐ 95 Trust Score
+</div>
+
+</div>
+
+<div class="container">
+
+<div class="top-cards">
+
+<div class="card">
+<h3>Floor 1</h3>
+<p>92%</p>
+</div>
+
+<div class="card">
+<h3>Floor 2</h3>
+<p>48%</p>
+</div>
+
+<div class="card">
+<h3>Floor 3</h3>
+<p>18%</p>
+</div>
+
+<div class="card">
+<h3>Free Seats</h3>
+<p>63</p>
+</div>
+
+</div>
+
+<h2 class="section-title">
+📍 Live Library Heatmap
+</h2>
+
+<div class="library-layout">
+
+<div class="map">
+
+<div class="floor">
+
+<button class="active-floor" onclick="showFloor(1)">
+Floor 1
+</button>
+
+<button onclick="showFloor(2)">
+Floor 2
+</button>
+
+<button onclick="showFloor(3)">
+Floor 3
+</button>
+
+</div>
+
+<h3 id="hallLabel">Reading Hall</h3>
+
+<div class="seats" id="seatGrid"></div>
+
+<div class="legend">
+
+<div>🟢 Free</div>
+
+<div>🔴 Occupied</div>
+
+<div>🟡 Away</div>
+
+</div>
+
+</div>
+
+<div class="side-panel">
+
+<h2>
+Selected Seat
+</h2>
+
+<h1 id="seatName">
+None
+</h1>
+
+<div style="margin-top:8px; font-size:14px; color:#cbd5e1;">
+  <div id="seatType">📍 Type: None</div>
+  <div id="seatStatus" style="margin-top:6px;">📊 Status: N/A</div>
+  <div id="seatBonus" style="margin-top:6px;">⭐ Bonus: 0</div>
+</div>
+
+<div style="margin-top:10px;">
+  <div style="font-size:13px; color:#94a3b8;">Your Reservation</div>
+  <div id="userSeat" style="font-weight:700; margin-top:6px;">None</div>
+  <div id="userTimer" style="margin-top:8px; color:#38bdf8; font-weight:700;">00:00:00</div>
+</div>
+
+<div id="sessionControls" style="margin-top:12px; display:none;">
+  <div style="font-size:13px; color:#94a3b8; margin-bottom:6px;">Session Controls</div>
+  <button class="btn primary" id="openSessionBtn" style="margin-bottom:8px;" onclick="goToSession()">Open Session</button>
+  <button class="btn" id="confirmHereBtn" style="margin-bottom:8px;" onclick="confirmPresenceLibrary()">I'm Still Here</button>
+  <button class="btn" id="awayBtn" style="margin-bottom:8px; background:orange;" onclick="awayModeLibrary()">Away Mode (20 mins)</button>
+  <button class="btn" id="leaveBtn" style="margin-bottom:8px; background:#ef4444; color:white;" onclick="leaveSeatLibrary()">Leave Seat</button>
+</div>
+
+<div class="recommendation">
+
+<h3>
+🎯 Recommended
+</h3>
+
+<p>
+Window Seat
+</p>
+
+<p>
+Charging Port
+</p>
+
+<p>
+Silent Zone
+</p>
+
+</div>
+
+<button
+class="btn primary"
+onclick="openQRModal()"
+>
+Scan QR & Check In
+</button>
+
+<button
+class="btn secondary"
+onclick="viewProfile()"
+>
+My Analytics
+</button>
+
+<div class="ai-box">
+
+<h3>
+🧠 AI Forecast
+</h3>
+
+<p>
+2 PM → Very Busy
+</p>
+
+<p>
+6 PM → Moderate
+</p>
+
+<p>
+9 PM → Low Traffic
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="modal-backdrop" id="qrModal" onclick="if(event.target.id==='qrModal') closeQRModal()">
+  <div class="modal-card">
+    <h3 style="margin-bottom:8px;">QR Camera Overlay</h3>
+    <p style="color:#bfdbfe; font-size:14px;">Simulated verification scanner for the selected seat.</p>
+    <div class="camera-shell">
+      <div class="camera-frame">
+        <div class="scan-line"></div>
+        <div class="qr-pill">📷 Live QR Scan</div>
+      </div>
+    </div>
+    <p style="margin-top:10px; color:#e2e8f0; font-size:13px;">Detected seat: <strong id="modalSeatLabel">None</strong></p>
+    <button class="btn primary" onclick="confirmScan()" style="margin-top:12px;">Verify & Check In</button>
+    <button class="btn secondary" onclick="closeQRModal()" style="margin-top:8px;">Cancel</button>
+  </div>
+</div>
+
+<!-- Generic app modal for messages -->
+<div class="modal-backdrop" id="appModal" style="display:none;" onclick="if(event.target.id==='appModal') closeAppModal()">
+  <div class="modal-card">
+    <h3 id="appModalTitle">Message</h3>
+    <p id="appModalMessage" style="color:#bfdbfe; font-size:14px; margin-top:8px;">...</p>
+    <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+      <button class="btn secondary" onclick="closeAppModal()">OK</button>
+    </div>
+  </div>
+</div>
+
+<script>
+
+let selectedSeat = "";
+let selectedSeatStatus = "";
+
+const STORAGE_KEY = 'deskguard_floorData';
+const CURRENT_SEAT_KEY = 'deskguard_currentSeat';
+const SEAT_START_KEY = 'deskguard_seatStart';
+
+function loadFloorData(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return null;
+    return JSON.parse(raw);
+  }catch(e){
+    console.error('Failed to load floor data', e);
+    return null;
+  }
+}
+
+function saveFloorData(data){
+  try{
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  }catch(e){
+    console.error('Failed to save floor data', e);
+  }
+}
+
+let floorData = loadFloorData() || {
+1: [
+{ id: 'A1', status: 'free' },
+{ id: 'A2', status: 'occupied' },
+{ id: 'A3', status: 'away' },
+{ id: 'A4', status: 'free' },
+{ id: 'A5', status: 'occupied' },
+{ id: 'B1', status: 'free' },
+{ id: 'B2', status: 'free' },
+{ id: 'B3', status: 'occupied' },
+{ id: 'B4', status: 'away' },
+{ id: 'B5', status: 'free' }
+],
+2: [
+{ id: 'C1', status: 'free' },
+{ id: 'C2', status: 'free' },
+{ id: 'C3', status: 'away' },
+{ id: 'C4', status: 'occupied' },
+{ id: 'C5', status: 'free' },
+{ id: 'D1', status: 'occupied' },
+{ id: 'D2', status: 'free' },
+{ id: 'D3', status: 'free' },
+{ id: 'D4', status: 'away' },
+{ id: 'D5', status: 'free' }
+],
+3: [
+{ id: 'E1', status: 'free' },
+{ id: 'E2', status: 'occupied' },
+{ id: 'E3', status: 'free' },
+{ id: 'E4', status: 'away' },
+{ id: 'E5', status: 'free' },
+{ id: 'F1', status: 'free' },
+{ id: 'F2', status: 'occupied' },
+{ id: 'F3', status: 'free' },
+{ id: 'F4', status: 'free' },
+{ id: 'F5', status: 'away' }
+]
+};
+
+// Save initial floor data if not present
+if(!loadFloorData()) saveFloorData(floorData);
+
+function renderSeats(floor) {
+const seatGrid = document.getElementById('seatGrid');
+if (!seatGrid) return;
+
+seatGrid.innerHTML = `
+
+<div class="floor-plan">
+
+<div class="zone zone-bookshelves">
+📚 Bookshelves
+</div>
+
+<div class="zone zone-reading">
+📖 Reading Hall
+</div>
+
+<div class="zone zone-window">
+🪟 Window Zone
+</div>
+
+<div class="zone zone-discussion">
+💬 Discussion Zone
+</div>
+
+<div class="seat-grid">
+
+${floorData[floor].map(seat => `
+
+<div
+class="seat-chip ${seat.status} ${ localStorage.getItem(CURRENT_SEAT_KEY) === seat.id ? 'selected-seat' : '' }"
+onclick="selectSeat('${seat.id}','${seat.status}',event)"
+aria-pressed="false"
+>
+
+<div class="seat-id">
+${seat.id}
+</div>
+</div>
+
+`).join('')}
+
+</div>
+
+</div>
+
+`;
+
+const buttons = document.querySelectorAll('.floor button');
+buttons.forEach((btn, index) => {
+btn.classList.toggle('active-floor', index + 1 === floor);
+});
+
+const hallLabel = document.getElementById('hallLabel');
+if (hallLabel) hallLabel.textContent = `Reading Hall • Floor ${floor}`;
+
+// Make seat chips keyboard-accessible (tab + Enter/Space)
+const seatChips = document.querySelectorAll('.seat-chip');
+seatChips.forEach(el => {
+  el.setAttribute('tabindex', '0');
+  el.setAttribute('role', 'button');
+  el.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+      e.preventDefault();
+      el.click();
+    }
+  });
+});
+
+// Update UI to reflect persisted statuses (disable pointer for non-free that's not user's seat)
+document.querySelectorAll('.seat-chip').forEach(chip => {
+  const id = chip.querySelector('.seat-id')?.textContent?.trim();
+  const current = localStorage.getItem(CURRENT_SEAT_KEY);
+  if(!id) return;
+  // find status in floorData
+  for(const f in floorData){
+    const s = floorData[f].find(x => x.id === id);
+    if(s){
+      if(s.status !== 'free' && s.id !== current){
+        chip.style.opacity = '0.85';
+        chip.style.pointerEvents = 'auto'; // still allow info but prevented on check-in
+      }
+      break;
+    }
+  }
+});
+
+// Update the user reservation UI (seat name, status, timer)
+updateUserSeatUI();
+}
+
+function showFloor(floor) {
+renderSeats(floor);
+}
+
+function selectSeat(
+seat,
+status,
+event
+){
+
+document
+.querySelectorAll('.seat-chip')
+.forEach(item=>{
+
+item.classList.remove(
+'selected-seat'
+);
+
+});
+
+event.currentTarget.classList.add(
+'selected-seat'
+);
+
+selectedSeat = seat;
+selectedSeatStatus = status;
+
+document.getElementById(
+'seatName'
+).innerText = seat;
+
+document.getElementById(
+'modalSeatLabel'
+).innerText = seat;
+
+document.getElementById(
+'seatType'
+).innerText =
+'📍 Window Study Desk';
+
+document.getElementById(
+'seatStatus'
+).innerText =
+'📊 Status: ' + status;
+
+document.getElementById(
+'seatBonus'
+).innerText =
+'⭐ +2 Trust Points';
+}
+
+function openQRModal(){
+  if(selectedSeat === ''){
+    showAppModal('Reservation', 'Please select a seat first');
+    return;
+  }
+
+  if(selectedSeatStatus !== 'free'){
+    showAppModal('Reservation', 'Only free seats can be reserved. Please choose a free seat.');
+    return;
+  }
+
+  // Prevent multiple seat reservations per user
+  const current = localStorage.getItem(CURRENT_SEAT_KEY);
+  if(current && current !== selectedSeat){
+    showAppModal('Reservation', 'You already have a reserved seat (' + current + '). Leave it before reserving another.');
+    return;
+  }
+
+  const modal = document.getElementById('qrModal');
+  if(modal){
+    document.getElementById('modalSeatLabel').innerText = selectedSeat;
+    modal.classList.add('show');
+  }
+}
+
+function closeQRModal(){
+const modal = document.getElementById('qrModal');
+if(modal){ modal.classList.remove('show'); }
+}
+
+// Generic app modal functions
+function showAppModal(title, message){
+  const m = document.getElementById('appModal');
+  if(!m) return;
+  document.getElementById('appModalTitle').innerText = title || 'Message';
+  document.getElementById('appModalMessage').innerText = message || '';
+  m.style.display = 'flex';
+}
+
+function closeAppModal(){
+  const m = document.getElementById('appModal');
+  if(!m) return;
+  m.style.display = 'none';
+}
+
+function goHome(){ window.location.href = 'index.html'; }
+
+function confirmScan(){
+  if(selectedSeat === ''){
+    showAppModal('Reservation', 'Please select a seat first');
+    return;
+  }
+
+  if(selectedSeatStatus !== 'free'){
+    showAppModal('Reservation', 'Cannot reserve this seat. Only free seats may be reserved.');
+    return;
+  }
+
+  // Double-check single-seat rule
+  const current = localStorage.getItem(CURRENT_SEAT_KEY);
+  if(current && current !== selectedSeat){
+    showAppModal('Reservation', 'You already occupy seat ' + current + '. Leave it before reserving another.');
+    return;
+  }
+
+  // Mark selected seat as occupied in floorData and persist
+  for(const f in floorData){
+    floorData[f] = floorData[f].map(s => s.id === selectedSeat ? { ...s, status: 'occupied' } : s);
+  }
+  saveFloorData(floorData);
+
+  // Set current seat and start time
+  localStorage.setItem(CURRENT_SEAT_KEY, selectedSeat);
+  localStorage.setItem(SEAT_START_KEY, Date.now().toString());
+
+  closeQRModal();
+  showAppModal('Reservation', 'QR Verified\n\nSeat ' + selectedSeat + ' Reserved Successfully');
+  window.location.href = 'seat.html';
+}
+
+function checkIn(){
+openQRModal();
+}
+
+function viewProfile(){
+
+window.location.href =
+"profile.html";
+
+}
+
+renderSeats(1);
+
+// --- User reservation UI helpers ---
+let _sideTimerInterval = null;
+function getCurrentSeat(){
+  return localStorage.getItem(CURRENT_SEAT_KEY) || '';
+}
+
+function getSeatStatusById(id){
+  for(const f in floorData){
+    const s = floorData[f].find(x => x.id === id);
+    if(s) return s.status;
+  }
+  return null;
+}
+
+function clearSideTimer(){
+  if(_sideTimerInterval) clearInterval(_sideTimerInterval);
+  _sideTimerInterval = null;
+}
+
+function startSideTimer(){
+  clearSideTimer();
+  const start = parseInt(localStorage.getItem(SEAT_START_KEY) || Date.now());
+  let seconds = Math.max(0, Math.floor((Date.now() - start)/1000));
+  const el = document.getElementById('userTimer');
+  if(!el) return;
+  el.innerText = formatHMS(seconds);
+  _sideTimerInterval = setInterval(()=>{
+    seconds++;
+    el.innerText = formatHMS(seconds);
+  },1000);
+}
+
+function formatHMS(sec){
+  const h = Math.floor(sec/3600);
+  const m = Math.floor((sec%3600)/60);
+  const s = sec%60;
+  return String(h).padStart(2,'0') + ':' + String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+}
+
+function updateUserSeatUI(){
+  const userSeatEl = document.getElementById('userSeat');
+  const seatNameEl = document.getElementById('seatName');
+  const seatStatusEl = document.getElementById('seatStatus');
+  const user = getCurrentSeat();
+  if(!user){
+    if(userSeatEl) userSeatEl.innerText = 'None';
+    if(document.getElementById('userTimer')) document.getElementById('userTimer').innerText = '00:00:00';
+    clearSideTimer();
+    // hide session controls
+    const sessionControls = document.getElementById('sessionControls');
+    if(sessionControls) sessionControls.style.display = 'none';
+    // ensure any modal is closed
+    try{ closeAppModal(); }catch(e){}
+    return;
+  }
+  if(userSeatEl) userSeatEl.innerText = user;
+  if(seatNameEl) seatNameEl.innerText = user;
+  const status = getSeatStatusById(user) || 'unknown';
+  if(seatStatusEl) seatStatusEl.innerText = '📊 Status: ' + status;
+  // start timer from saved time
+  startSideTimer();
+
+  // show session controls
+  const sessionControls = document.getElementById('sessionControls');
+  if(sessionControls) sessionControls.style.display = 'block';
+}
+
+// ensure UI initialized
+updateUserSeatUI();
+
+// Keep track of current visible floor so re-renders keep the same view
+let currentFloor = 1;
+function showFloor(floor) {
+  currentFloor = floor;
+  renderSeats(floor);
+}
+
+// Session action helpers used in library view
+function goToSession(){
+  // only go if user has a reserved seat
+  if(!getCurrentSeat()){ showAppModal('Session', 'No reserved seat to open session for.'); return; }
+  window.location.href = 'seat.html';
+}
+
+function confirmPresenceLibrary(){
+  const seatId = getCurrentSeat();
+  if(!seatId){ showAppModal('Session','No active seat'); return; }
+  // mark occupied
+  for(const f in floorData){
+    floorData[f] = floorData[f].map(s => s.id === seatId ? { ...s, status: 'occupied' } : s);
+  }
+  saveFloorData(floorData);
+  updateUserSeatUI();
+  renderSeats(currentFloor);
+  showAppModal('Session','Presence Confirmed');
+}
+
+function awayModeLibrary(){
+  const seatId = getCurrentSeat();
+  if(!seatId){ showAppModal('Session','No active seat'); return; }
+  for(const f in floorData){
+    floorData[f] = floorData[f].map(s => s.id === seatId ? { ...s, status: 'away' } : s);
+  }
+  saveFloorData(floorData);
+  updateUserSeatUI();
+  renderSeats(currentFloor);
+  showAppModal('Session','Away Mode Activated — 20-minute countdown started');
+}
+
+function leaveSeatLibrary(){
+  const seatId = getCurrentSeat();
+  if(!seatId){ showAppModal('Session','No active seat'); return; }
+  for(const f in floorData){
+    floorData[f] = floorData[f].map(s => s.id === seatId ? { ...s, status: 'free' } : s);
+  }
+  saveFloorData(floorData);
+  localStorage.removeItem(CURRENT_SEAT_KEY);
+  localStorage.removeItem(SEAT_START_KEY);
+  updateUserSeatUI();
+  renderSeats(currentFloor);
+  showAppModal('Session','Seat Released Successfully');
+}
+
+
+</script>
+
+</body>
+</html>
